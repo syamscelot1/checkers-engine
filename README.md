@@ -23,11 +23,15 @@ bounty "The strongest checkers engine in 4 KB of Python".
 - Talks to the env over HTTP (`POST /game`, `POST /move`); if a move
   is ever rejected it falls back to the first legal move.
 
-## Results (local practice trials, trial-0)
+## Results (local practice trials)
 
 Trial-0 (fixed house seed): Elo ~960 (5W/15D/4L), no games lost on
-time, move generation verified against the env on 600+ positions
-(0 mismatches). Full 7-instance local grading in `grade-final/`.
+time. Official `grade-local --instances 7` (process driver):
+mean Elo 859.43 (90% CI 799.32–919.53), 4.43 W / 13.71 D / 5.86 L
+per trial, 7/7 trials working, 0 timeouts, 0 nondeterministic
+games. Move generation verified against the env on 600 random
+positions (0 mismatches); evaluation verified against the reference
+(0 mismatches); an L1 regrade reproduced the result byte for byte.
 
 ## Files
 
